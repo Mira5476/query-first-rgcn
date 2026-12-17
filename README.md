@@ -19,12 +19,7 @@ Recall@20 on the team's 2,984 queries with one wrong input, scored on held-out f
 
 - **Parity:** both differences lie inside a ±1.0-point equivalence margin fixed before the runs.
 - **Added to the team's best system:** +0.26 points [+0.13, +0.39], below the team's 1-point bar for adopting a change.
-- **Starting point:** the earlier R-GCN scored every protein and reached 7.69%. It got to 43.77% in four steps: ranking the team's ~115-candidate list (+11.3 points), starting message passing from the query (+20.5), summing messages instead of averaging (+3.2) and training longer (+1.1).
-
-**Rigor**
-- I ran 19 experiments. Each had a written plan and decision rule before any results, and every one, including the failures, is in `notes/`.
-- I reproduced the team's rules-only combiner exactly before comparing anything (0 of 8,952 hit counts differ).
-- **Leak audit:** one combiner had seen each query 4 times. After refitting it on one copy of each query, its gain fell from +0.93 to +0.85, and `combiner_guard.py` now refuses any query seen twice.
+- **Starting point:** the earlier R-GCN scored 7.69%. The four changes that closed the gap are explained under [How it works](#how-it-works).
 
 ## My part
 
@@ -42,11 +37,44 @@ This is my branch of *Traceable Graph Evidence*, a 3-person project for CSCI 592
 
 ## How it works
 
+### The problem
+
+Curated pathway databases are incomplete, so a model that ranks the proteins most likely to belong with a few known members gives a lab a short list to test. Real starting sets can include a wrong protein, so each query here gives five proteins from a pathway with one of them swapped for a decoy, matched on degree and annotation counts so it can't be spotted by being unusual. The model has to rank the rest of the pathway without being told which input is wrong. Recall@20 is the share of the pathway's hidden members found in the top 20. Picking at random scores 0.18%.
+
+### Why the first R-GCN failed
+
+The R-GCN I started from gave every protein one trained vector and scored all ~10,800 proteins. That vector is the same for every query, so the model has no way to say "this protein belongs with *these* five inputs, but not with others." Pathway membership depends on context, and a fixed vector per protein can't hold context. It scored 7.69%.
+
+### What query-first changes
+
 ![Query-first message passing](docs/query_first.svg)
 
-The earlier R-GCN gave every protein one trained vector. That vector is the same for every query, so the model couldn't say that a protein belongs with these five inputs but not with others.
+1. **Make it a reranking problem.** The team's rules already produce a list of about 115 candidates per query, and MOTIF reorders that list. Scoring the same list put my model on exactly MOTIF's task, which made the comparison one to one. This step alone was +11.3 points.
+2. **Start message passing from the query.** For each query I build a local graph of about 500 nodes: the inputs, the candidates, their function terms and their training pathways. An anonymous query node is joined to the five inputs by the membership relation, so the query looks like an unknown pathway. Every node starts at zero except the query node, which carries a learned vector at every layer. Six R-GCN layers (with residual connections and LayerNorm) spread that signal through the graph, and a small head scores each candidate, trained with a pairwise ranking loss. Because every vector starts at zero except the query's, what the model knows about a candidate is exactly how the query's signal reaches it. This is the labeling trick that NBFNet uses on knowledge graphs. It was the decisive change: +20.5 points.
+3. **Sum messages instead of averaging them.** An average throws away *how many* neighbors carry the query's signal, and that count is what the team's vote rule relies on: a candidate linked to four of the inputs' pathways is a better bet than one linked to one. Sums keep that count. Xu et al. (2019) show that sums can tell apart neighborhoods that means can't. +3.2 points.
+4. **Train longer.** 40 epochs instead of 20: +1.1 points, ending at 43.77%.
 
-This model adds an anonymous query node joined to the five inputs and starts message passing from it, so every protein's vector depends on the query. It scores the same candidate lists as MOTIF, on the same queries, folds and seeds, which makes the comparison one to one.
+### How I tested it
+
+- **Every experiment was planned first.** I ran 19, each with a written plan and decision rule before any result. All of them, including the failures, are in `notes/`.
+- **No query is scored by a model that trained on it.** The team's 746 training pathways are split into five folds, and each fold is scored by models trained on the other four. Each held-out fold's memberships are deleted from the graph before anything is built.
+- **Parity is a test, not a shrug.** "No significant difference" doesn't show two models are equal; a noisy test produces it too. So before the runs I fixed an equivalence margin: parity only if the whole 95% interval of the difference lies inside ±1.0 point. Both comparisons with MOTIF passed.
+- **Intervals respect overlap.** Pathways share members, so queries aren't independent. The intervals resample whole groups of overlapping pathways (5,000 times), paired by query.
+- **Reproduce before comparing.** I rebuilt the team's rules-only combiner and matched all 8,952 recorded hit counts before trusting any comparison built on it.
+- **Audit for leaks.** One combiner had been fit on four copies of each query, which lets it memorize. Refit on one copy, its gain fell from +0.93 to +0.85, and `combiner_guard.py` now refuses any query seen twice.
+
+### Where the remaining recall goes
+
+On the team's 256-candidate lists, Recall@20 is capped at 79.4% because some members never reach the list. Perfect ordering of the list would give 63.7%, and the team's best system reaches 46.1%. So about as much is lost to members missing from the list (15.7 points) as to ordering it (17.5). My model turned out to be better at *selecting* than *ranking*: its top 115 of 512 candidates held 6.46 more points of hidden members than the rules' list.
+
+### What didn't work
+
+Every addition had a decision rule written before it ran, and none passed.
+
+- Protein-name vectors inside the network lowered recall by 4.9 points.
+- Feeding the model's top picks back in as extra inputs lowered it by 3.0 points.
+- Mined graph rules and DepMap co-essentiality picked pathway members less often than the system's own next-ranked candidates.
+- SapBERT gene-name similarity was the only outside signal that helped: +0.85 points on the team's best system, below the team's 1-point bar. A rule counting shared gene-symbol prefixes reproduced 68% of that gain, so it mostly reflects how gene families are named.
 
 ## Quickstart
 
@@ -84,8 +112,9 @@ docs/                         the charts in this README
 ## Limits and next steps
 
 - **All results are development evidence on the 746 training pathways.** None has been confirmed on the 125 reserved pathways. That check is the next step.
-- Outside signals mostly didn't help. Of gene names, protein complexes, DepMap co-essentiality and mined graph rules, only gene-name similarity helped (+0.85 points), which is below the team's 1-point bar.
-- The model ranks the team's candidate lists, so it can't find a pathway member the lists miss. About half the lost recall comes from members missing from the list and half from the list's order.
+- With no wrong input, the model with rules trails MOTIF with rules by 0.38 points [−0.73, −0.04]: inside the margin, but likely a small real deficit.
+- The team ran a deletion test on its own system's evidence; the query-first model hasn't had one.
+- It ranks the team's candidate lists, so it can't find a member the lists miss. Turning longer lists into recall is the open problem.
 - It needs the team's package to run (see Quickstart).
 
 ## Credits and license
