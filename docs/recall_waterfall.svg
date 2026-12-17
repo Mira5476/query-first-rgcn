@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" width="760" height="436" role="img" aria-label="Waterfall chart: Recall@20 rose from 7.69% to 43.77% in four steps (+11.3, +20.5, +3.2, +1.1 points), level with the team's pretrained MOTIF model at 43.66%." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="760" height="436" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#191919">Recall@20 rose from 7.69% to 43.77% in four steps</text>
+<text x="24" y="56" font-size="13" fill="#666666">Query-First R-GCN, PrimeKG pathway completion · Recall@20 (%) · each bar is one change</text>
+<line x1="64" x2="730" y1="352.0" y2="352.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54" y="356.0" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="64" x2="730" y1="300.0" y2="300.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54" y="304.0" font-size="12" fill="#666666" text-anchor="end">10</text>
+<line x1="64" x2="730" y1="248.0" y2="248.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54" y="252.0" font-size="12" fill="#666666" text-anchor="end">20</text>
+<line x1="64" x2="730" y1="196.0" y2="196.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54" y="200.0" font-size="12" fill="#666666" text-anchor="end">30</text>
+<line x1="64" x2="730" y1="144.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54" y="148.0" font-size="12" fill="#666666" text-anchor="end">40</text>
+<line x1="64" x2="730" y1="92.0" y2="92.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="54" y="96.0" font-size="12" fill="#666666" text-anchor="end">50</text>
+<line x1="64" x2="730" y1="125.0" y2="125.0" stroke="#666666" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="70" y="118.0" font-size="12" fill="#666666">Team's pretrained MOTIF model: 43.66%</text>
+<path d="M85.1,352.0 V316.0 Q85.1,312.0 89.1,312.0 H149.9 Q153.9,312.0 153.9,316.0 V352.0 Z" fill="#0f4a96"/>
+<text x="119.5" y="304.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">7.69%</text>
+<text x="119.5" y="372.0" font-size="12" fill="#191919" text-anchor="middle">Earlier R-GCN</text>
+<text x="119.5" y="387.0" font-size="12" fill="#191919" text-anchor="middle">(EvidenceDrop)</text>
+<path d="M196.1,312.0 V257.3 Q196.1,253.3 200.1,253.3 H260.9 Q264.9,253.3 264.9,257.3 V312.0 Z" fill="#257de0"/>
+<line x1="153.9" x2="196.1" y1="312.0" y2="312.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="230.5" y="245.3" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">+11.3</text>
+<text x="230.5" y="372.0" font-size="12" fill="#666666" text-anchor="middle">Rank the team's</text>
+<text x="230.5" y="387.0" font-size="12" fill="#666666" text-anchor="middle">~115-candidate list</text>
+<path d="M307.1,253.3 V150.7 Q307.1,146.7 311.1,146.7 H371.9 Q375.9,146.7 375.9,150.7 V253.3 Z" fill="#257de0"/>
+<line x1="264.9" x2="307.1" y1="253.3" y2="253.3" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="341.5" y="138.7" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">+20.5</text>
+<text x="341.5" y="372.0" font-size="12" fill="#666666" text-anchor="middle">Start message</text>
+<text x="341.5" y="387.0" font-size="12" fill="#666666" text-anchor="middle">passing from</text>
+<text x="341.5" y="402.0" font-size="12" fill="#666666" text-anchor="middle">the query</text>
+<path d="M418.1,146.7 V134.0 Q418.1,130.0 422.1,130.0 H482.9 Q486.9,130.0 486.9,134.0 V146.7 Z" fill="#257de0"/>
+<line x1="375.9" x2="418.1" y1="146.7" y2="146.7" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="452.5" y="122.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">+3.2</text>
+<text x="452.5" y="372.0" font-size="12" fill="#666666" text-anchor="middle">Sum messages</text>
+<text x="452.5" y="387.0" font-size="12" fill="#666666" text-anchor="middle">instead of</text>
+<text x="452.5" y="402.0" font-size="12" fill="#666666" text-anchor="middle">averaging</text>
+<path d="M529.1,130.0 V127.2 Q529.1,124.3 532.0,124.3 H595.1 Q597.9,124.3 597.9,127.2 V130.0 Z" fill="#257de0"/>
+<line x1="486.9" x2="529.1" y1="130.0" y2="130.0" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="563.5" y="116.3" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">+1.1</text>
+<text x="563.5" y="372.0" font-size="12" fill="#666666" text-anchor="middle">Train longer</text>
+<path d="M640.1,352.0 V128.4 Q640.1,124.4 644.1,124.4 H704.9 Q708.9,124.4 708.9,128.4 V352.0 Z" fill="#0f4a96"/>
+<line x1="597.9" x2="640.1" y1="124.3" y2="124.3" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="674.5" y="103.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle">43.77%</text>
+<text x="674.5" y="372.0" font-size="12" fill="#191919" text-anchor="middle">Query-first</text>
+<text x="674.5" y="387.0" font-size="12" fill="#191919" text-anchor="middle">R-GCN</text>
+<line x1="64" x2="730" y1="352" y2="352" stroke="#bdbdbd" stroke-width="1"/>
+<text x="24" y="422" font-size="11.5" fill="#666666">Step gains are rounded to 0.1 point. Development evidence on the 746 training pathways; not yet confirmed on held-out pathways.</text>
+</svg>

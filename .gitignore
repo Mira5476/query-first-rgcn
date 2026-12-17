@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+out/
+team_package/
+# Large inputs (see notes/ for sources and hashes)
+data/*.npz
+data/sapbert/
+data/hpo/
+data/depmap/*.npz
+data/kg_cellcomp_hpo_rows.csv
+data/pathway_subgraph.csv
